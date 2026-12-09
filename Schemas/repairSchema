@@ -1,0 +1,89 @@
+
+const mongoose = require('mongoose')
+
+let repairSchema = mongoose.Schema({
+    customerId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Users",
+        required: [true, "Customer Id Is Required"]
+    },
+
+    itemName: {
+        type: String,
+        required: [true, "Item Name Is Required"],
+        minlength: [2, "Atleast 2 characters needed"]
+    },
+
+    category: {
+        type: String,
+        required: [true, "Category Is Required"],
+        enum: [
+            "Mobile & Tablet",
+            "Laptop & Computer",
+            "Home Appliances",
+            "Bicycle",
+            "Audio Devices",
+            "Camera",
+            "Gaming Console",
+            "Other Electronics"
+        ]
+    },
+
+    brand: {
+        type: String,
+        required: [true, "Brand Is Required"]
+    },
+
+    model: {
+        type: String,
+        required: [true, "Model Is Required"]
+    },
+
+    issue: {
+        type: String,
+        required: [true, "Issue Is Required"]
+    },
+
+    repairDescription: {
+        type: String,
+        required: [true, "Repair Description Is Required"]
+    },
+
+    images: {
+        type: [String],
+        default: []
+    },
+
+    status: {
+        type: String,
+        enum: [
+            "Pending",
+            "Reviewed",
+            "In Progress",
+            "Completed",
+            "Cancelled"
+        ],
+        default: "Pending"
+    },
+
+    priority: {
+        type: String,
+        enum: ["Low", "Medium", "High"],
+        default: "Medium"
+    },
+
+    adminNotes: {
+        type: String,
+        default: ""
+    },
+
+    requestDate: {
+        type: Date,
+        default: Date.now
+    }
+
+}, { timestamps: true })
+
+let repairmodel = mongoose.model("Repairs", repairSchema)
+
+module.exports = repairmodel;
